@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Dark Theme Colors */
+            --bg: hsl(230, 17%, 14%);
+            --top-bg: hsl(232, 19%, 15%);
+            --card-bg: hsl(228, 28%, 20%);
+            --text-main: hsl(0, 0%, 100%);
+            --text-sub: hsl(228, 34%, 66%);
+            
+            /* Branding */
+            --lime-green: hsl(163, 72%, 41%);
+            --bright-red: hsl(356, 69%, 56%);
+            --facebook: hsl(208, 92%, 53%);
+            --twitter: hsl(203, 89%, 53%);
+            --youtube: hsl(348, 97%, 39%);
+            --insta: linear-gradient(90deg, hsl(37, 97%, 70%), hsl(329, 70%, 58%));
+            --toggle: linear-gradient(to right, hsl(210, 78%, 56%), hsl(146, 68%, 55%));
+        }
+
+        /* Light Theme Class (Applied via JS) */
+        body.light-theme {
+            --bg: hsl(0, 0%, 100%);
+            --top-bg: hsl(225, 100%, 98%);
+            --card-bg: hsl(227, 47%, 96%);
+            --text-main: hsl(230, 17%, 14%);
+            --text-sub: hsl(228, 12%, 44%);
+            --toggle: hsl(230, 22%, 74%);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            transition: background 0.3s ease, color 0.3s ease; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .container { width: 90%; max-width: 1100px; }
+
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 40px; 
+        }
+
+        .total-followers { color: var(--text-sub); font-weight: bold; margin-top: 5px; }
+
+        /* Toggle Switch */
+        .switch-container { display: flex; align-items: center; gap: 15px; cursor: pointer; }
+        .dark-mode-text { color: var(--text-sub); font-weight: bold; font-size: 14px; }
+        .switch { position: relative; width: 50px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--toggle); border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px;
+            left: 4px; bottom: 3px; background-color: var(--card-bg);
+            border-radius: 50%; transition: .4s;
+        }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* Main Grid */
+        .main-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-bg); padding: 30px; text-align: center;
+            border-radius: 5px; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+        }
+        .fb-card::before { background: var(--facebook); }
+        .twitter-card::before { background: var(--twitter); }
+        .insta-card::before { background: var(--insta); }
+        .youtube-card::before { background: var(--youtube); }
+
+        .handle { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--text-sub); margin-bottom: 20px; font-weight: bold; font-size: 13px; }
+        .stat-number { font-size: 50px; font-weight: bold; }
+        .stat-label { text-transform: uppercase; color: var(--text-sub); letter-spacing: 4px; margin-bottom: 20px; font-size: 12px; }
+
+        .stat-update { font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px;}
+        .up { color: var(--lime-green); }
+        .down { color: var(--bright-red); }
+
+        /* Overview Grid */
+        h2 { margin-bottom: 25px; color: var(--text-main); }
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .sub-card { background: var(--card-bg); padding: 25px; border-radius: 5px; }
+        .sub-card-top, .sub-card-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .sub-card-top { color: var(--text-sub); font-weight: bold; margin-bottom: 25px; }
+        .small-stat-number { font-size: 32px; font-weight: bold; }
+
+        .challenge-text { text-align: center; color: var(--text-sub); margin-top: 50px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Social Media Dashboard</h1>
+                <p class="total-followers">Total Followers: 23,004</p>
+            </div>
+            <div class="header-right">
+                <label class="switch-container">
+                    <span class="dark-mode-text">Dark Mode</span>
+                    <div class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </div>
+                </label>
+            </div>
+        </header>
+
+        <div class="main-stats">
+            <div class="card fb-card">
+                <div class="handle"><i class="fab fa-facebook-square" style="color: var(--facebook)"></i> @nathanf</div>
+                <div class="stat-number">1987</div>
+                <div class="stat-label">Followers</div>
+                <div class="stat-update up"><i class="fas fa-caret-up"></i> 12 Today</div>
+            </div>
+            <div class="card twitter-card">
+                <div class="handle"><i class="fab fa-twitter" style="color: var(--twitter)"></i> @nathanf</div>
+                <div class="stat-number">1044</div>
+                <div class="stat-label">Followers</div>
+                <div class="stat-update up"><i class="fas fa-caret-up"></i> 99 Today</div>
+            </div>
+            <div class="card insta-card">
+                <div class="handle"><i class="fab fa-instagram"></i> @realnathanf</div>
+                <div class="stat-number">11k</div>
+                <div class="stat-label">Followers</div>
+                <div class="stat-update up"><i class="fas fa-caret-up"></i> 1099 Today</div>
+            </div>
+            <div class="card youtube-card">
+                <div class="handle"><i class="fab fa-youtube" style="color: var(--youtube)"></i> Nathan F.</div>
+                <div class="stat-number">8239</div>
+                <div class="stat-label">Subscribers</div>
+                <div class="stat-update down"><i class="fas fa-caret-down"></i> 144 Today</div>
+            </div>
+        </div>
+
+        <h2>Overview - Today</h2>
+        <div class="overview-stats">
+            <div class="sub-card">
+                <div class="sub-card-top"><span>Page Views</span><i class="fab fa-facebook-square" style="color: var(--facebook)"></i></div>
+                <div class="sub-card-bottom"><span class="small-stat-number">87</span><div class="stat-update up"><i class="fas fa-caret-up"></i> 3%</div></div>
+            </div>
+            <div class="sub-card">
+                <div class="sub-card-top"><span>Likes</span><i class="fab fa-facebook-square" style="color: var(--facebook)"></i></div>
+                <div class="sub-card-bottom"><span class="small-stat-number">52</span><div class="stat-update down"><i class="fas fa-caret-down"></i> 2%</div></div>
+            </div>
+            <div class="sub-card">
+                <div class="sub-card-top"><span>Likes</span><i class="fab fa-instagram"></i></div>
+                <div class="sub-card-bottom"><span class="small-stat-number">5462</span><div class="stat-update up"><i class="fas fa-caret-up"></i> 2257%</div></div>
+            </div>
+            <div class="sub-card">
+                <div class="sub-card-top"><span>Profile Views</span><i class="fab fa-instagram"></i></div>
+                <div class="sub-card-bottom"><span class="small-stat-number">52k</span><div class="stat-update up"><i class="fas fa-caret-up"></i> 1375%</div></div>
+            </div>
+        </div>
+
+        <p class="challenge-text">Join 23,815 people who have taken this challenge</p>
+    </div>
+
+    <script>
+        const themeSwitch = document.getElementById('theme-switch');
+
+        themeSwitch.addEventListener('change', () => {
+            // If switch is checked, it means Dark Mode is ON.
+            // If unchecked, apply Light Mode.
+            if (themeSwitch.checked) {
+                document.body.classList.remove('light-theme');
+            } else {
+                document.body.classList.add('light-theme');
+            }
+        });
+    </script>
+</body>
+</html>

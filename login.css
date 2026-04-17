@@ -1,0 +1,125 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card Container */
+.login-card {
+    background-color: #fff;
+    width: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Blue Header */
+.card-header {
+    background-color: #0056b3;
+    padding: 40px 0;
+    color: white;
+}
+
+.card-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Form Body */
+.card-body {
+    padding: 40px 30px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+/* Underline style inputs */
+input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #0056b3;
+    padding: 10px 5px;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+
+.btn-login {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+}
+
+.btn-login:hover {
+    background-color: #004494;
+}
+
+.btn-signup {
+    background-color: transparent;
+    color: #0056b3;
+    border: 2px solid #0056b3;
+}
+
+.btn-signup:hover {
+    background-color: #f0f7ff;
+}
+
+/* "OR" Separator */
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 15px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.separator::before, .separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 2px solid #0056b3;
+}
+
+.separator span {
+    padding: 0 10px;
+}
+
+/* Link */
+.learn-more {
+    display: block;
+    margin-top: 15px;
+    color: #0056b3;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.learn-more:hover {
+    text-decoration: underline;
+}

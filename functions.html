@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arrow funcyions</title>
+</head>
+<body>
+    <h1>JavaScript Functions</h1>
+    <h2>Function Expression</h2>
+    <p id="demo"></p>
+    <script>
+     const multiply=function(a,b){
+        return a*b
+     }
+     let result = multiply(5,6)
+     
+        document.getElementById("demo").innerHTML="The product is: " + result
+
+        
+        const sayHello=function(){
+            return "Hello world"
+        }
+        document.getElementById("demo").innerHTML=sayHello()
+     </script>
+</body>
+</html>

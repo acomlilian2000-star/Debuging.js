@@ -1,0 +1,196 @@
+/* ==========================================
+   1. VARIABLES & FONTS
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap');
+
+:root {
+    /* Primary Colors */
+    --blue-purple: #5746ea;
+    --work-orange: #ff8c6e;
+    --play-soft-blue: #56c2e6;
+    --study-light-red: #ff5c7c;
+    --exercise-lime-green: #4acf81;
+    --social-violet: #7536d3;
+    --self-care-soft-orange: #f1c65b;
+
+    /* Neutral Colors */
+    --very-dark-blue: #0d1323;
+    --dark-blue: #1c1f4a;
+    --desaturated-blue: #6f76c8;
+    --pale-blue: #bdc1ff;
+}
+
+/* ==========================================
+   2. BASE RESET
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--very-dark-blue);
+    font-family: 'Rubik', sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ==========================================
+   3. LAYOUT CONTAINERS
+   ========================================== */
+.dashboard {
+    display: grid;
+    grid-template-columns: 250px repeat(3, 1fr); /* Sidebar + 3 Grid Columns */
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.activity-grid {
+    display: contents; /* Allows cards to sit directly in the dashboard grid */
+}
+
+/* ==========================================
+   4. SIDEBAR STYLES
+   ========================================== */
+.sidebar {
+    grid-row: span 2;
+    background-color: var(--dark-blue);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-card {
+    background-color: var(--blue-purple);
+    padding: 35px 30px;
+    border-radius: 15px;
+    flex-grow: 1;
+}
+
+.profile-img {
+    width: 75px;
+    height: 75px;
+    border: 3px solid white;
+    border-radius: 50%;
+    margin-bottom: 40px;
+}
+
+.text-report {
+    color: var(--pale-blue);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.text-name {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-top: 5px;
+}
+
+.timeframe-selector {
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.selector-btn {
+    background: none;
+    border: none;
+    color: var(--desaturated-blue);
+    font-family: inherit;
+    font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.selector-btn:hover, .selector-btn.active {
+    color: white;
+}
+
+/* ==========================================
+   5. ACTIVITY CARD STYLES
+   ========================================== */
+.activity-card {
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 45px; /* Creates space for the colored top bar */
+}
+
+.card-content {
+    background-color: var(--dark-blue);
+    height: 100%;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    z-index: 2;
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+.card-content:hover {
+    background-color: #34397b; /* Slight highlight on hover */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.activity-title {
+    font-weight: 500;
+}
+
+.options-btn {
+    background: none;
+    border: none;
+    color: var(--pale-blue);
+    font-size: 1.5rem;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+.current-hrs {
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.previous-hrs {
+    color: var(--pale-blue);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* ==========================================
+   6. CATEGORY SPECIFIC COLORS & ICONS
+   ========================================== */
+.work { background-color: var(--work-orange); }
+.play { background-color: var(--play-soft-blue); }
+.study { background-color: var(--study-light-red); }
+.exercise { background-color: var(--exercise-lime-green); }
+.social { background-color: var(--social-violet); }
+.self-care { background-color: var(--self-care-soft-orange); }
+
+/* Placeholder for the background icons */
+.card-top-icon {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    opacity: 0.2;
+    z-index: 1;
+}

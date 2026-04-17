@@ -1,0 +1,240 @@
+/* --- CSS Resets --- */
+:root {
+  --bg: hsl(230, 17%, 14%);
+  --top-bg-pattern: hsl(232, 19%, 15%);
+  --card-bg: hsl(228, 28%, 20%);
+  --text-grey: hsl(228, 34%, 66%);
+  --text-white: hsl(0, 0%, 100%);
+  --lime-green: hsl(163, 72%, 41%);
+  --bright-red: hsl(356, 69%, 56%);
+  --facebook: hsl(208, 92%, 53%);
+  --twitter: hsl(203, 89%, 53%);
+  --youtube: hsl(348, 97%, 39%);
+  --insta-start: hsl(37, 97%, 70%);
+  --insta-end: hsl(329, 70%, 58%);
+  --toggle-end: hsl(146, 68%, 55%);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-white);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1110px;
+  width: 90%;
+  margin: 40px 0;
+}
+
+/* --- Header & Toggle Switch --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.total-followers {
+  color: var(--text-grey);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.dark-mode-text {
+  color: var(--text-grey);
+  font-weight: 700;
+  font-size: 14px;
+  margin-right: 15px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to right, var(--twitter), var(--toggle-end));
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px; width: 18px;
+  left: 3px; bottom: 3px;
+  background-color: var(--top-bg-pattern);
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* --- Main Card Styles --- */
+.main-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  text-align: center;
+  padding: 30px;
+  border-radius: 5px;
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  height: 4px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+/* Applying Accent Colors to Cards */
+.fb-card::after { background-color: var(--facebook); }
+.twitter-card::after { background-color: var(--twitter); }
+.youtube-card::after { background-color: var(--youtube); }
+.insta-card::after { background: linear-gradient(90deg, var(--insta-start), var(--insta-end)); }
+
+.handle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  color: var(--text-grey);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.handle i {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.fb-card i { color: var(--facebook); }
+.twitter-card i { color: var(--twitter); }
+.youtube-card i { color: var(--youtube); }
+.insta-card i { color: transparent; background: linear-gradient(90deg, var(--insta-start), var(--insta-end)); -webkit-background-clip: text; background-clip: text;}
+
+.stat-number {
+  font-size: 56px;
+  font-weight: 700;
+}
+
+.stat-label {
+  text-transform: uppercase;
+  color: var(--text-grey);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+/* Up/Down Indicators */
+.stat-update {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.up { color: var(--lime-green); }
+.down { color: var(--bright-red); }
+
+/* --- Overview Grid and Sub Cards --- */
+h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.sub-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.sub-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  color: var(--text-grey);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sub-card-top i { font-size: 20px; }
+
+/* Set icon colors for sub-cards in same way as main-cards */
+.sub-card:nth-child(1) i, .sub-card:nth-child(2) i { color: var(--facebook); }
+.sub-card:nth-child(3) i, .sub-card:nth-child(4) i { color: transparent; background: linear-gradient(90deg, var(--insta-start), var(--insta-end)); -webkit-background-clip: text; background-clip: text; }
+.sub-card:nth-child(5) i, .sub-card:nth-child(6) i { color: var(--twitter); }
+.sub-card:nth-child(7) i, .sub-card:nth-child(8) i { color: var(--youtube); }
+
+.sub-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.small-stat-number {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.small-stat-update {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Footer Challenge Text */
+.challenge-text {
+  text-align: center;
+  color: var(--text-grey);
+  margin-top: 50px;
+  font-size: 14px;
+}
